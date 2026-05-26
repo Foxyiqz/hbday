@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<!-- Added a simple confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  body {
+    /* Basic gradient yellow background */
+    background: linear-gradient(to bottom, #ffff99, #ffcc00);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Blue colored button */
+  #startBtn {
+    background-color: blue;
+    color: white;
+    font-size: 24px;
+    padding: 15px 40px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 30px;
+    z-index: 10; /* Ensures button is clickable above everything */
+  }
+
+  /* Center text, hidden at first */
+  #birthdayText {
+    display: none;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 10;
+  }
+
+  .characters {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+    z-index: 10;
+  }
+
+  .chibi {
+    width: 100px; /* Adjust if your images are too big/small */
+    height: auto;
+  }
+
+  /* Simple idle animation (slight breathing/bobbing) */
+  .idle {
+    animation: breathe 1.5s infinite alternate;
+  }
+
+  /* Simple jumping animation */
+  .jumping {
+    animation: jump 0.4s infinite alternate;
+  }
+
+  @keyframes breathe {
+    from { transform: translateY(0px); }
+    to { transform: translateY(5px); }
+  }
+
+  @keyframes jump {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-40px); }
+  }
+
+  /* YouTube embed, hidden at first */
+  #videoContainer {
+    display: none;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+  <!-- First thing is a button saying "I'm here" -->
+  <button id="startBtn">I'm here</button>
+
+  <!-- The sentence constructed in the middle -->
+  <div id="birthdayText">Happy 16th birthday, Hussein!</div>
+
+  <!-- Mini chibi gacha characters -->
+  <div class="characters">
+    <img src="robin chibi !! ★-Photoroom.png" id="char1" class="chibi idle">
+    <img src="hertaherta.png" id="char2" class="chibi idle">
+    <img src="61042e9b3e358304d9a915157d65de95_4730825085401837668.webp" id="char3" class="chibi idle">
+  </div>
+
+  <!-- YouTube Embed -->
+  <div id="videoContainer">
+    <iframe width="560" height="315" id="bdayVideo" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const birthdayText = document.getElementById('birthdayText');
+  const videoContainer = document.getElementById('videoContainer');
+  const bdayVideo = document.getElementById('bdayVideo');
+  
+  const char1 = document.getElementById('char1');
+  const char2 = document.getElementById('char2');
+  const char3 = document.getElementById('char3');
+
+  startBtn.addEventListener('click', function() {
+    // Hide the button
+    startBtn.style.display = 'none';
+
+    // Fire the confetti
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.3 }
+    });
+
+    // Show the sentence in the middle
+    birthdayText.style.display = 'block';
+
+    // Change characters to energetic images and make them jump
+    char1.src = 'robin.png';
+    char1.className = 'chibi jumping';
+
+    char2.src = 'herta.png';
+    char2.className = 'chibi jumping';
+
+    char3.src = '6c926ea868fc5cd11a3a9d034ed40136-Photoroom.png';
+    char3.className = 'chibi jumping';
+
+    // Load the video with autoplay so the song starts
+    bdayVideo.src = 'https://www.youtube.com/embed/kanyfR-mfDA?autoplay=1';
+    videoContainer.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
